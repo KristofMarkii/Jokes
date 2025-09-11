@@ -4,137 +4,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viccek API</title>
-    <link rel="stylesheet" href="style.css">
 </head>
 <style>
     body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 0;
+    }
 
-.container {
-    text-align: center;
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 600px;
-}
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        min-height: 100vh;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
 
-header h1 {
-    font-size: 2em;
-    margin-bottom: 20px;
-}
+    header {
+        background-color: #4CAF50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
 
-nav {
-    margin-bottom: 20px;
-}
+    header h1 {
+        font-size: 2.5em;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
 
-select, input[type="text"] {
-    padding: 10px;
-    font-size: 1em;
-    margin-right: 10px;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-}
+    .navbar {
+        background-color: #45a049;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
 
-button {
-    padding: 10px 20px;
-    font-size: 1em;
-    cursor: pointer;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
+    .nav-item {
+        flex: 1;
+        text-align: center;
+        cursor: pointer;
+        padding: 15px 20px;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        border-right: 1px solid rgba(255,255,255,0.2);
+    }
 
-button:hover {
-    background-color: #45a049;
-}
+    .nav-item:last-child {
+        border-right: none;
+    }
 
-#jokeSection {
-    margin-top: 30px;
-    font-size: 1.2em;
-}
+    .nav-item:hover {
+        background-color: #3d8b40;
+    }
 
-#jokeText {
-    margin-bottom: 20px;
-    font-style: italic;
-}
+    .nav-item.active {
+        background-color: #2e7d32;
+        box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+    }
 
-#inputField {
-    width: 200px;
-}
+    .content {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .input-section {
+        margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+        padding: 12px 15px;
+        font-size: 1em;
+        border-radius: 25px;
+        border: 2px solid #ddd;
+        width: 250px;
+        margin-right: 15px;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1em;
+        cursor: pointer;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        background-color: #45a049;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    #jokeSection {
+        margin-top: 40px;
+        font-size: 1.2em;
+    }
+
+    #jokeText {
+        margin: 30px 0;
+        font-style: italic;
+        font-size: 1.3em;
+        line-height: 1.6;
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #4CAF50;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #inputField {
+        display: none;
+    }
+
+    .show-input #inputField {
+        display: inline-block;
+    }
+
+    .instruction {
+        color: #666;
+        font-size: 0.9em;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+        .navbar {
+            flex-direction: column;
+        }
+        
+        input[type="text"] {
+            width: 200px;
+            margin-bottom: 10px;
+            margin-right: 0;
+        }
+        
+        .input-section {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
 </style>
 <body>
     <div class="container">
         <header>
             <h1>Viccek API</h1>
-            <nav>
-                <select id="dataType">
-                    <option value="random">Random vicc</option>
-                    <option value="id">Vicc ID alapján</option>
-                    <option value="category">Vicc típus alapján</option>
-                </select>
-                <input type="text" id="inputField" placeholder="Adja meg az ID-t vagy a típus nevét" />
-                <button onclick="fetchJoke()">Lekérdezés</button>
-            </nav>
         </header>
-        <section id="jokeSection">
-            <p id="jokeText">A vicc itt fog megjelenni.</p>
-            <button id="getNewJoke" onclick="fetchJoke()">Új vicc</button>
-        </section>
+        
+        <nav class="navbar">
+            <div class="nav-item active" onclick="setMode('random')">
+                Véletlenszerű vicc
+            </div>
+            <div class="nav-item" onclick="setMode('id')">
+                Vicc ID alapján
+            </div>
+            <div class="nav-item" onclick="setMode('category')">
+                Kategória alapján
+            </div>
+        </nav>
+
+        <div class="content">
+            <div class="input-section" id="inputSection">
+                <div class="instruction" id="instruction">
+                    Kattintson a "Lekérdezés" gombra egy véletlenszerű viccért!
+                </div>
+                <input type="text" id="inputField" placeholder="Adja meg az értéket" />
+                <button onclick="fetchJoke()">Lekérdezés</button>
+            </div>
+
+            <section id="jokeSection">
+                <div id="jokeText">A vicc itt fog megjelenni.</div>
+                <button id="getNewJoke" onclick="fetchJoke()">Új vicc</button>
+            </section>
+        </div>
     </div>
+
     <script>
-        const apiUrl = 'https://v2.jokeapi.dev/joke/Any'; // Az alap API URL
+        const apiUrl = 'https://v2.jokeapi.dev/joke/Any';
+        let currentMode = 'random';
 
-// Funkció az API lekérésére és az adat megjelenítésére
-function fetchJoke() {
-        const dataType = document.getElementById('dataType').value;
-        const inputField = document.getElementById('inputField');
-        let url = apiUrl;   
-
-    // Ha vicc ID vagy típus alapján kérdezek
-        if (dataType === 'id' && inputField.value.trim()) {
-            url = `https://v2.jokeapi.dev/joke/Any?idRange=${inputField.value}`;
-        } else if (dataType === 'category' && inputField.value.trim()) {
-            url = `https://v2.jokeapi.dev/joke/${inputField.value}`;
+        
+        function setMode(mode) {
+            currentMode = mode;
+            
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const inputSection = document.getElementById('inputSection');
+            const inputField = document.getElementById('inputField');
+            const instruction = document.getElementById('instruction');
+            
+           
+            switch(mode) {
+                case 'random':
+                    inputSection.classList.remove('show-input');
+                    instruction.textContent = 'Kattintson a "Lekérdezés" gombra egy véletlenszerű viccért!';
+                    break;
+                case 'id':
+                    inputSection.classList.add('show-input');
+                    inputField.placeholder = 'Adja meg a vicc ID-jét (pl: 5)';
+                    instruction.textContent = 'Adjon meg egy vicc ID számot (0-317 között):';
+                    break;
+                case 'category':
+                    inputSection.classList.add('show-input');
+                    inputField.placeholder = 'Kategória neve (pl: Programming)';
+                    instruction.textContent = 'Adjon meg egy kategóriát (Programming, Miscellaneous, Dark, Pun, Spooky, Christmas):';
+                    break;
+            }
+            
+            inputField.value = '';
         }
 
-    fetch(url)
-        .then(response => response.json())
-        .then(data => {
-            displayJoke(data);
-        })
-        .catch(error => {
-            console.error("Hiba történt:", error);
-            alert("Hiba történt a vicc lekérése közben.");
-        });
-}
+        
+        function fetchJoke() {
+            const inputField = document.getElementById('inputField');
+            let url = apiUrl;
 
-// Funkció a vicc megjelenítésére
-    function displayJoke(data) {
-        const jokeTextElement = document.getElementById('jokeText');
+            switch(currentMode) {
+                case 'id':
+                    if (inputField.value.trim()) {
+                        url = `https://v2.jokeapi.dev/joke/Any?idRange=${inputField.value}`;
+                    }
+                    break;
+                case 'category':
+                    if (inputField.value.trim()) {
+                        url = `https://v2.jokeapi.dev/joke/${inputField.value}`;
+                    }
+                    break;
+                default:
+                    url = apiUrl;
+            }
 
-        if (data.type === "single") 
-        {
-            jokeTextElement.innerText = data.joke;
-        } 
-        else if (data.type === "twopart") 
-        {
-            jokeTextElement.innerText = `${data.setup} - ${data.delivery}`;
-        } 
-        else 
-        {
-            jokeTextElement.innerText = "Nincs vicc a keresett paraméterekkel.";
-        }   
-}
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    displayJoke(data);
+                })
+                .catch(error => {
+                    console.error("Hiba történt:", error);
+                    document.getElementById('jokeText').innerText = "Hiba történt a vicc lekérése közben.";
+                });
+        }
+
+        
+        function displayJoke(data) {
+            const jokeTextElement = document.getElementById('jokeText');
+
+            if (data.error) {
+                jokeTextElement.innerText = "Nincs vicc a keresett paraméterekkel, vagy hibás adatok.";
+            } else if (data.type === "single") {
+                jokeTextElement.innerText = data.joke;
+            } else if (data.type === "twopart") {
+                jokeTextElement.innerText = `${data.setup}\n\n${data.delivery}`;
+            } else {
+                jokeTextElement.innerText = "Nincs vicc a keresett paraméterekkel.";
+            }
+        }
+
+        
+        window.onload = function() {
+            fetchJoke();
+        };
     </script>
 </body>
 </html>
