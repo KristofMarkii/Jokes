@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viccek API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+header h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+nav {
+    margin-bottom: 20px;
+}
+
+select, input[type="text"] {
+    padding: 10px;
+    font-size: 1em;
+    margin-right: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#jokeSection {
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+
+#jokeText {
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+#inputField {
+    width: 200px;
+}
+</style>
+<body>
+    <div class="container">
+        <header>
+            <h1>Viccek API</h1>
+            <nav>
+                <select id="dataType">
+                    <option value="random">Random vicc</option>
+                    <option value="id">Vicc ID alapján</option>
+                    <option value="category">Vicc típus alapján</option>
+                </select>
+                <input type="text" id="inputField" placeholder="Adja meg az ID-t vagy a típus nevét" />
+                <button onclick="fetchJoke()">Lekérdezés</button>
+            </nav>
+        </header>
+        <section id="jokeSection">
+            <p id="jokeText">A vicc itt fog megjelenni.</p>
+            <button id="getNewJoke" onclick="fetchJoke()">Új vicc</button>
+        </section>
+    </div>
+    <script>
+        const apiUrl = 'https://v2.jokeapi.dev/joke/Any'; // Az alap API URL
+
+// Funkció az API lekérésére és az adat megjelenítésére
+function fetchJoke() {
+        const dataType = document.getElementById('dataType').value;
+        const inputField = document.getElementById('inputField');
+        let url = apiUrl;   
+
+    // Ha vicc ID vagy típus alapján kérdezek
+        if (dataType === 'id' && inputField.value.trim()) {
+            url = `https://v2.jokeapi.dev/joke/Any?idRange=${inputField.value}`;
+        } else if (dataType === 'category' && inputField.value.trim()) {
+            url = `https://v2.jokeapi.dev/joke/${inputField.value}`;
+        }
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            displayJoke(data);
+        })
+        .catch(error => {
+            console.error("Hiba történt:", error);
+            alert("Hiba történt a vicc lekérése közben.");
+        });
+}
+
+// Funkció a vicc megjelenítésére
+    function displayJoke(data) {
+        const jokeTextElement = document.getElementById('jokeText');
+
+        if (data.type === "single") 
+        {
+            jokeTextElement.innerText = data.joke;
+        } 
+        else if (data.type === "twopart") 
+        {
+            jokeTextElement.innerText = `${data.setup} - ${data.delivery}`;
+        } 
+        else 
+        {
+            jokeTextElement.innerText = "Nincs vicc a keresett paraméterekkel.";
+        }   
+}
+    </script>
+</body>
+</html>
